@@ -8,12 +8,14 @@
       },
       "response": {
         "status": 200,
-        "headers": { "Content-Type": "application/json" },
+        "headers": {
+          "Content-Type": "application/json"
+        },
         "bodyFileName": "catalog/product.json",
         "delayDistribution": {
           "type": "lognormal",
           "median": 50,
-          "sigma": 0.2
+          "sigma": 1.0
         }
       }
     }

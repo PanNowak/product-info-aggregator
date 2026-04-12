@@ -13,7 +13,7 @@
         "delayDistribution": {
           "type": "lognormal",
           "median": 100,
-          "sigma": 0.3
+          "sigma": 1.0
         }
       }
     }

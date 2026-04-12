@@ -9,4 +9,4 @@ clients:
     base-url: ${CUSTOMER_SERVICE_URL:http://localhost:8080}
 
 aggregator:
-  timeout-ms: 2000
+  timeout-ms: 150

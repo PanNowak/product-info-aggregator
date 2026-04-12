@@ -16,7 +16,7 @@
         "delayDistribution": {
           "type": "lognormal",
           "median": 80,
-          "sigma": 0.25
+          "sigma": 1.0
         }
       }
     },
@@ -36,7 +36,7 @@
         "delayDistribution": {
           "type": "lognormal",
           "median": 80,
-          "sigma": 0.25
+          "sigma": 1.0
         }
       }
     }

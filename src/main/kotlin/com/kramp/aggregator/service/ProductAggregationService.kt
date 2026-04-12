@@ -20,7 +20,7 @@ class ProductAggregationService(
     private val pricingClient: PricingClient,
     private val availabilityClient: AvailabilityClient,
     private val customerClient: CustomerClient,
-    @Value("\${aggregator.timeout-ms:2000}") private val timeoutMs: Long
+    @Value("\${aggregator.timeout-ms}") private val timeoutMs: Long
 ) {
     /**
      * Aggregates product information concurrently.
