@@ -17,7 +17,7 @@ class CatalogClient(
     builder: WebClient.Builder,
     clientProperties: ClientProperties
 ) {
-    private val webClient = builder.baseUrl(clientProperties.catalog.baseUrl).build()
+    private val webClient = builder.createClient(clientProperties.catalog.baseUrl)
 
     suspend fun getCatalog(productId: String): CatalogData {
         return webClient.get()
@@ -35,7 +35,7 @@ class PricingClient(
     builder: WebClient.Builder,
     clientProperties: ClientProperties
 ) {
-    private val webClient = builder.baseUrl(clientProperties.pricing.baseUrl).build()
+    private val webClient = builder.createClient(clientProperties.pricing.baseUrl)
 
     suspend fun getPricing(productId: String, market: String): PricingData {
         return webClient.get()
@@ -53,7 +53,7 @@ class AvailabilityClient(
     builder: WebClient.Builder,
     clientProperties: ClientProperties
 ) {
-    private val webClient = builder.baseUrl(clientProperties.availability.baseUrl).build()
+    private val webClient = builder.createClient(clientProperties.availability.baseUrl)
 
     suspend fun getAvailability(productId: String, market: String): AvailabilityData {
         return webClient.get()
@@ -71,7 +71,7 @@ class CustomerClient(
     builder: WebClient.Builder,
     clientProperties: ClientProperties
 ) {
-    private val webClient = builder.baseUrl(clientProperties.customer.baseUrl).build()
+    private val webClient = builder.createClient(clientProperties.customer.baseUrl)
 
     suspend fun getCustomer(customerId: String): CustomerData {
         return webClient.get()
@@ -80,3 +80,5 @@ class CustomerClient(
             .awaitBody()
     }
 }
+
+private fun WebClient.Builder.createClient(baseUrl: String) = this.baseUrl(baseUrl).build()

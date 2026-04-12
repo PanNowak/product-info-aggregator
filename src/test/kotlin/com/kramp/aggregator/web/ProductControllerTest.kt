@@ -1,6 +1,5 @@
 package com.kramp.aggregator.web
 
-import com.kramp.aggregator.model.*
 import org.junit.jupiter.api.Test
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.boot.test.context.SpringBootTest

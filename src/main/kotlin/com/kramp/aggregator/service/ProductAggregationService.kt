@@ -4,11 +4,10 @@ import com.kramp.aggregator.client.*
 import com.kramp.aggregator.exception.CatalogUnavailableException
 import com.kramp.aggregator.model.*
 import kotlinx.coroutines.*
+import org.slf4j.LoggerFactory
 import org.springframework.beans.factory.annotation.Value
 import org.springframework.stereotype.Service
 import kotlin.time.Duration.Companion.milliseconds
-
-//TODO refactor
 
 /**
  * Service responsible for aggregating product information from multiple upstream sources.
@@ -22,6 +21,8 @@ class ProductAggregationService(
     private val customerClient: CustomerClient,
     @Value("\${aggregator.timeout-ms}") private val timeoutMs: Long
 ) {
+    private val logger = LoggerFactory.getLogger(ProductAggregationService::class.java)
+
     /**
      * Aggregates product information concurrently.
      * 
@@ -35,8 +36,8 @@ class ProductAggregationService(
         
         // Concurrent fetching of all 4 services
         val catalogDeferred = async { fetchCatalog(productId) }
-        val pricingDeferred = async { fetchPricing(productId, market) }
-        val availabilityDeferred = async { fetchAvailability(productId, market) }
+        val pricingDeferred = async { fetchOptional("Pricing") { pricingClient.getPricing(productId, market) } }
+        val availabilityDeferred = async { fetchOptional("Availability") { availabilityClient.getAvailability(productId, market) } }
         val customerDeferred = async { fetchCustomer(customerId) }
 
         // Mandatory Catalog must succeed
@@ -56,28 +57,29 @@ class ProductAggregationService(
             withTimeout(timeoutMs.milliseconds) {
                 catalogClient.getCatalog(productId)
             }
+        } catch (e: TimeoutCancellationException) {
+            logger.error("Mandatory Catalog service timed out after {}ms for product {}", timeoutMs, productId)
+            throw CatalogUnavailableException("Catalog service timed out", e)
         } catch (e: Exception) {
+            logger.error("Mandatory Catalog service failed for product {}: {}", productId, e.message, e)
             throw e as? CatalogUnavailableException ?: CatalogUnavailableException("Catalog service failed", e)
         }
     }
 
-    private suspend fun fetchPricing(productId: String, market: String): Resolvable<PricingData> {
+    private suspend fun <T : Any> fetchOptional(
+        serviceName: String,
+        block: suspend () -> T
+    ): Resolvable<T> {
         return try {
             withTimeout(timeoutMs.milliseconds) {
-                Resolved(pricingClient.getPricing(productId, market))
+                Resolved(block())
             }
+        } catch (e: TimeoutCancellationException) {
+            logger.warn("{} service timed out after {}ms", serviceName, timeoutMs)
+            Unavailable("Timeout")
         } catch (e: Exception) {
-            Unavailable(e.message ?: "Pricing service error")
-        }
-    }
-
-    private suspend fun fetchAvailability(productId: String, market: String): Resolvable<AvailabilityData> {
-        return try {
-            withTimeout(timeoutMs.milliseconds) {
-                Resolved(availabilityClient.getAvailability(productId, market))
-            }
-        } catch (e: Exception) {
-            Unavailable(e.message ?: "Availability service error")
+            logger.error("{} service failed: {}", serviceName, e.message, e)
+            Unavailable(e.message ?: "Unknown error")
         }
     }
 
@@ -88,7 +90,11 @@ class ProductAggregationService(
             withTimeout(timeoutMs.milliseconds) {
                 customerClient.getCustomer(customerId)
             }
+        } catch (e: TimeoutCancellationException) {
+            logger.warn("Customer service timed out for customer {} after {}ms", customerId, timeoutMs)
+            CustomerData.standard()
         } catch (e: Exception) {
+            logger.error("Customer service failed for customer {}: {}", customerId, e.message, e)
             CustomerData.standard()
         }
     }
