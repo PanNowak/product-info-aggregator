@@ -1,18 +1,18 @@
 {
   "mappings": [
     {
-      "name": "catalog::get-product",
+      "name": "customer::get-customer",
       "request": {
         "method": "GET",
-        "urlPathPattern": "/api/catalog/products/([^/]+)"
+        "urlPathPattern": "/customer/([^/]+)"
       },
       "response": {
         "status": 200,
         "headers": { "Content-Type": "application/json" },
-        "bodyFileName": "catalog/product.json",
+        "bodyFileName": "customer/customer.json",
         "delayDistribution": {
           "type": "lognormal",
-          "median": 50,
+          "median": 60,
           "sigma": 0.2
         }
       }

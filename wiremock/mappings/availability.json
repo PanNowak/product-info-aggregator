@@ -1,19 +1,19 @@
 {
   "mappings": [
     {
-      "name": "customer::get-customer",
+      "name": "availability::get-stock",
       "request": {
         "method": "GET",
-        "urlPathPattern": "/api/customers/([^/]+)"
+        "urlPathPattern": "/availability/([^/]+)"
       },
       "response": {
         "status": 200,
         "headers": { "Content-Type": "application/json" },
-        "bodyFileName": "customer/customer.json",
+        "bodyFileName": "availability/in-stock.json",
         "delayDistribution": {
           "type": "lognormal",
-          "median": 60,
-          "sigma": 0.2
+          "median": 100,
+          "sigma": 0.3
         }
       }
     }

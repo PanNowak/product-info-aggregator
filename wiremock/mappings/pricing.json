@@ -4,7 +4,7 @@
       "name": "pricing::get-price::customer",
       "request": {
         "method": "GET",
-        "urlPathPattern": "/api/pricing/products/([^/]+)",
+        "urlPathPattern": "/pricing/([^/]+)",
         "queryParameters": {
           "customerId": { "matches": ".+" }
         }
@@ -24,7 +24,7 @@
       "name": "pricing::get-price::anonymous",
       "request": {
         "method": "GET",
-        "urlPathPattern": "/api/pricing/products/([^/]+)",
+        "urlPathPattern": "/pricing/([^/]+)",
         "queryParameters": {
           "customerId": { "absent": true }
         }

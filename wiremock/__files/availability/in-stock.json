@@ -1,0 +1,10 @@
+{
+  "stockLevel": 47,
+  "warehouseLocation": {
+    "street": "Koningsweg 1",
+    "city": "Varsseveld",
+    "country": "Netherlands",
+    "zipCode": "7051 BR"
+  },
+  "expectedDelivery": "{{now offset='1 days'}}"
+}

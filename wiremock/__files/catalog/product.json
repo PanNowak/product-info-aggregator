@@ -1,0 +1,14 @@
+{
+  "name": "Hydraulic Pump PUMP-001 - {{request.query.market}}",
+  "description": "High-performance hydraulic pump for industrial and agricultural applications. Robust design with 250 bar max pressure.",
+  "specs": {
+    "Max Pressure": "250 bar",
+    "Flow Rate": "45 L/min",
+    "Mounting": "SAE-A",
+    "Port Size": "G3/4"
+  },
+  "imageUrls": [
+    "https://cdn.example.com/products/PUMP-001/primary.jpg",
+    "https://cdn.example.com/products/PUMP-001/technical.jpg"
+  ]
+}

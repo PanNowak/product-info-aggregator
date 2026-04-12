@@ -1,19 +1,19 @@
 {
   "mappings": [
     {
-      "name": "availability::get-stock",
+      "name": "catalog::get-product",
       "request": {
         "method": "GET",
-        "urlPathPattern": "/api/availability/products/([^/]+)"
+        "urlPathPattern": "/catalog/([^/]+)"
       },
       "response": {
         "status": 200,
         "headers": { "Content-Type": "application/json" },
-        "bodyFileName": "availability/in-stock.json",
+        "bodyFileName": "catalog/product.json",
         "delayDistribution": {
           "type": "lognormal",
-          "median": 100,
-          "sigma": 0.3
+          "median": 50,
+          "sigma": 0.2
         }
       }
     }
