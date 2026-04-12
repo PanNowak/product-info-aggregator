@@ -6,6 +6,9 @@ import com.kramp.aggregator.model.*
 import kotlinx.coroutines.*
 import org.springframework.beans.factory.annotation.Value
 import org.springframework.stereotype.Service
+import kotlin.time.Duration.Companion.milliseconds
+
+//TODO refactor
 
 /**
  * Service responsible for aggregating product information from multiple upstream sources.
@@ -50,17 +53,17 @@ class ProductAggregationService(
 
     private suspend fun fetchCatalog(productId: String): CatalogData {
         return try {
-            withTimeout(timeoutMs) {
+            withTimeout(timeoutMs.milliseconds) {
                 catalogClient.getCatalog(productId)
             }
         } catch (e: Exception) {
-            throw if (e is CatalogUnavailableException) e else CatalogUnavailableException("Catalog service failed", e)
+            throw e as? CatalogUnavailableException ?: CatalogUnavailableException("Catalog service failed", e)
         }
     }
 
     private suspend fun fetchPricing(productId: String, market: String): Resolvable<PricingData> {
         return try {
-            withTimeout(timeoutMs) {
+            withTimeout(timeoutMs.milliseconds) {
                 Resolved(pricingClient.getPricing(productId, market))
             }
         } catch (e: Exception) {
@@ -70,7 +73,7 @@ class ProductAggregationService(
 
     private suspend fun fetchAvailability(productId: String, market: String): Resolvable<AvailabilityData> {
         return try {
-            withTimeout(timeoutMs) {
+            withTimeout(timeoutMs.milliseconds) {
                 Resolved(availabilityClient.getAvailability(productId, market))
             }
         } catch (e: Exception) {
@@ -82,7 +85,7 @@ class ProductAggregationService(
         if (customerId == null) return CustomerData.standard()
         
         return try {
-            withTimeout(timeoutMs) {
+            withTimeout(timeoutMs.milliseconds) {
                 customerClient.getCustomer(customerId)
             }
         } catch (e: Exception) {
