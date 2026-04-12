@@ -12,6 +12,7 @@ import org.springframework.test.web.reactive.server.WebTestClient
  */
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 @AutoConfigureWebTestClient
+@org.springframework.context.annotation.Import(com.kramp.aggregator.config.MockClientsConfiguration::class)
 class ProductControllerTest @Autowired constructor(
     private val webTestClient: WebTestClient
 ) {
