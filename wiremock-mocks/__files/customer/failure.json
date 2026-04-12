@@ -1,0 +1,6 @@
+{
+  "error": "SERVICE_UNAVAILABLE",
+  "service": "customer",
+  "message": "Customer service temporarily unavailable",
+  "retryable": true
+}

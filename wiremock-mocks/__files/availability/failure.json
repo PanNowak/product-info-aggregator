@@ -1,0 +1,7 @@
+{
+  "error": "SERVICE_UNAVAILABLE",
+  "service": "availability",
+  "message": "Availability service temporarily unavailable — warehouse sync in progress",
+  "retryable": true,
+  "retryAfterSeconds": 5
+}

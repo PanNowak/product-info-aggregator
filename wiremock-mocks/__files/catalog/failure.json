@@ -1,0 +1,6 @@
+{
+  "error": "SERVICE_UNAVAILABLE",
+  "service": "catalog",
+  "message": "Catalog service temporarily unavailable",
+  "retryable": true
+}

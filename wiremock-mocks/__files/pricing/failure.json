@@ -1,0 +1,6 @@
+{
+  "error": "SERVICE_UNAVAILABLE",
+  "service": "pricing",
+  "message": "Pricing service temporarily unavailable",
+  "retryable": true
+}

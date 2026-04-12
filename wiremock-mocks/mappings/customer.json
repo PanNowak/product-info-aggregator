@@ -1,7 +1,7 @@
 {
   "mappings": [
     {
-      "name": "customer::get-customer::success",
+      "name": "customer::get-customer",
       "request": {
         "method": "GET",
         "urlPathPattern": "/api/customers/([^/]+)"
@@ -15,31 +15,7 @@
           "median": 60,
           "sigma": 0.2
         }
-      },
-      "weight": 990
-    },
-    {
-      "name": "customer::get-customer::failure",
-      "request": {
-        "method": "GET",
-        "urlPathPattern": "/api/customers/([^/]+)"
-      },
-      "response": {
-        "status": 503,
-        "headers": { "Content-Type": "application/json" },
-        "jsonBody": {
-          "error": "SERVICE_UNAVAILABLE",
-          "service": "customer",
-          "message": "Customer service temporarily unavailable",
-          "retryable": true
-        },
-        "delayDistribution": {
-          "type": "lognormal",
-          "median": 60,
-          "sigma": 0.2
-        }
-      },
-      "weight": 10
+      }
     }
   ]
 }

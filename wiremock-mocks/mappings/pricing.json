@@ -1,7 +1,7 @@
 {
   "mappings": [
     {
-      "name": "pricing::get-price::success::with-customer",
+      "name": "pricing::get-price::customer",
       "request": {
         "method": "GET",
         "urlPathPattern": "/api/pricing/products/([^/]+)",
@@ -18,11 +18,10 @@
           "median": 80,
           "sigma": 0.25
         }
-      },
-      "weight": 995
+      }
     },
     {
-      "name": "pricing::get-price::success::anonymous",
+      "name": "pricing::get-price::anonymous",
       "request": {
         "method": "GET",
         "urlPathPattern": "/api/pricing/products/([^/]+)",
@@ -39,31 +38,7 @@
           "median": 80,
           "sigma": 0.25
         }
-      },
-      "weight": 995
-    },
-    {
-      "name": "pricing::get-price::failure",
-      "request": {
-        "method": "GET",
-        "urlPathPattern": "/api/pricing/products/([^/]+)"
-      },
-      "response": {
-        "status": 503,
-        "headers": { "Content-Type": "application/json" },
-        "jsonBody": {
-          "error": "SERVICE_UNAVAILABLE",
-          "service": "pricing",
-          "message": "Pricing service temporarily unavailable",
-          "retryable": true
-        },
-        "delayDistribution": {
-          "type": "lognormal",
-          "median": 80,
-          "sigma": 0.25
-        }
-      },
-      "weight": 5
+      }
     }
   ]
 }
