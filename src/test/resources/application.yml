@@ -1,0 +1,9 @@
+clients:
+  catalog:
+    base-url: http://localhost:8080
+  pricing:
+    base-url: http://localhost:8080
+  availability:
+    base-url: http://localhost:8080
+  customer:
+    base-url: http://localhost:8080

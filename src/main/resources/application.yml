@@ -1,0 +1,12 @@
+clients:
+  catalog:
+    base-url: ${CATALOG_SERVICE_URL:http://localhost:8080}
+  pricing:
+    base-url: ${PRICING_SERVICE_URL:http://localhost:8080}
+  availability:
+    base-url: ${AVAILABILITY_SERVICE_URL:http://localhost:8080}
+  customer:
+    base-url: ${CUSTOMER_SERVICE_URL:http://localhost:8080}
+
+aggregator:
+  timeout-ms: 2000
