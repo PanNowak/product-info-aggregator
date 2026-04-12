@@ -1,0 +1,45 @@
+{
+  "mappings": [
+    {
+      "name": "catalog::get-product::success",
+      "request": {
+        "method": "GET",
+        "urlPathPattern": "/api/catalog/products/([^/]+)"
+      },
+      "response": {
+        "status": 200,
+        "headers": { "Content-Type": "application/json" },
+        "bodyFileName": "catalog/product.json",
+        "delayDistribution": {
+          "type": "lognormal",
+          "median": 50,
+          "sigma": 0.2
+        }
+      },
+      "weight": 999
+    },
+    {
+      "name": "catalog::get-product::failure",
+      "request": {
+        "method": "GET",
+        "urlPathPattern": "/api/catalog/products/([^/]+)"
+      },
+      "response": {
+        "status": 503,
+        "headers": { "Content-Type": "application/json" },
+        "jsonBody": {
+          "error": "SERVICE_UNAVAILABLE",
+          "service": "catalog",
+          "message": "Catalog service temporarily unavailable",
+          "retryable": true
+        },
+        "delayDistribution": {
+          "type": "lognormal",
+          "median": 50,
+          "sigma": 0.2
+        }
+      },
+      "weight": 1
+    }
+  ]
+}

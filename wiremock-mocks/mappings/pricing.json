@@ -1,0 +1,69 @@
+{
+  "mappings": [
+    {
+      "name": "pricing::get-price::success::with-customer",
+      "request": {
+        "method": "GET",
+        "urlPathPattern": "/api/pricing/products/([^/]+)",
+        "queryParameters": {
+          "customerId": { "matches": ".+" }
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": { "Content-Type": "application/json" },
+        "bodyFileName": "pricing/price-with-customer.json",
+        "delayDistribution": {
+          "type": "lognormal",
+          "median": 80,
+          "sigma": 0.25
+        }
+      },
+      "weight": 995
+    },
+    {
+      "name": "pricing::get-price::success::anonymous",
+      "request": {
+        "method": "GET",
+        "urlPathPattern": "/api/pricing/products/([^/]+)",
+        "queryParameters": {
+          "customerId": { "absent": true }
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": { "Content-Type": "application/json" },
+        "bodyFileName": "pricing/price-anonymous.json",
+        "delayDistribution": {
+          "type": "lognormal",
+          "median": 80,
+          "sigma": 0.25
+        }
+      },
+      "weight": 995
+    },
+    {
+      "name": "pricing::get-price::failure",
+      "request": {
+        "method": "GET",
+        "urlPathPattern": "/api/pricing/products/([^/]+)"
+      },
+      "response": {
+        "status": 503,
+        "headers": { "Content-Type": "application/json" },
+        "jsonBody": {
+          "error": "SERVICE_UNAVAILABLE",
+          "service": "pricing",
+          "message": "Pricing service temporarily unavailable",
+          "retryable": true
+        },
+        "delayDistribution": {
+          "type": "lognormal",
+          "median": 80,
+          "sigma": 0.25
+        }
+      },
+      "weight": 5
+    }
+  ]
+}

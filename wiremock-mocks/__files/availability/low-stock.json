@@ -1,0 +1,27 @@
+{
+  "productId": "{{request.pathSegments.[3]}}",
+  "market": "{{request.query.market}}",
+  "status": "LOW_STOCK",
+  "totalQuantity": 4,
+  "warehouses": [
+    {
+      "id": "WH-NL-VARSSEVELD",
+      "name": "Varsseveld (NL) — Central Warehouse",
+      "country": "NL",
+      "quantityAvailable": 4,
+      "isPrimary": true
+    }
+  ],
+  "delivery": {
+    "estimatedDays": 2,
+    "cutoffTime": "14:00",
+    "cutoffTimezone": "Europe/Amsterdam",
+    "shippingMethod": "STANDARD",
+    "expressAvailable": false,
+    "expressEstimatedDays": null
+  },
+  "reservedQuantity": 1,
+  "lowStockThreshold": 5,
+  "lastUpdated": "{{now}}",
+  "fetchedAt": "{{now}}"
+}

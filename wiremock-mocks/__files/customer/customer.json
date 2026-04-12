@@ -1,0 +1,30 @@
+{
+  "customerId": "{{request.pathSegments.[2]}}",
+  "segment": "SILVER_PARTNER",
+  "tier": "SILVER",
+  "companyName": "AgriTech Solutions B.V.",
+  "market": "nl-NL",
+  "preferences": {
+    "preferredLanguage": "nl",
+    "preferredCurrency": "EUR",
+    "preferredDeliveryMethod": "STANDARD",
+    "showTechnicalSpecs": true
+  },
+  "purchaseHistory": {
+    "totalOrders": 142,
+    "totalSpendEur": 48750.00,
+    "lastOrderDate": "2025-04-02",
+    "frequentCategories": ["hydraulics", "filters", "bearings"],
+    "averageOrderValueEur": 343.30
+  },
+  "discountProfile": {
+    "baseDiscountPercentage": 12.5,
+    "categoryOverrides": {
+      "hydraulics": 15.0,
+      "filters": 10.0
+    },
+    "volumeDiscountEligible": true
+  },
+  "accountStatus": "ACTIVE",
+  "fetchedAt": "{{now}}"
+}

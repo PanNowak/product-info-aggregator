@@ -1,0 +1,26 @@
+services:
+  wiremock:
+    image: wiremock/wiremock:3.13.0
+    container_name: mock-upstream-services
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./mappings:/home/wiremock/mappings
+      - ./__files:/home/wiremock/__files
+    command: >
+      --global-response-templating
+      --verbose
+      --disable-banner
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://localhost:8080/__admin/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+    networks:
+      - kramp-mock-network
+
+networks:
+  kramp-mock-network:
+    name: kramp-mock-network
+    driver: bridge

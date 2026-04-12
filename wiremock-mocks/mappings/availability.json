@@ -1,0 +1,82 @@
+{
+  "mappings": [
+    {
+      "name": "availability::get-stock::in-stock",
+      "request": {
+        "method": "GET",
+        "urlPathPattern": "/api/availability/products/([^/]+)"
+      },
+      "response": {
+        "status": 200,
+        "headers": { "Content-Type": "application/json" },
+        "bodyFileName": "availability/in-stock.json",
+        "delayDistribution": {
+          "type": "lognormal",
+          "median": 100,
+          "sigma": 0.3
+        }
+      },
+      "weight": 700
+    },
+    {
+      "name": "availability::get-stock::low-stock",
+      "request": {
+        "method": "GET",
+        "urlPathPattern": "/api/availability/products/([^/]+)"
+      },
+      "response": {
+        "status": 200,
+        "headers": { "Content-Type": "application/json" },
+        "bodyFileName": "availability/low-stock.json",
+        "delayDistribution": {
+          "type": "lognormal",
+          "median": 100,
+          "sigma": 0.3
+        }
+      },
+      "weight": 200
+    },
+    {
+      "name": "availability::get-stock::out-of-stock",
+      "request": {
+        "method": "GET",
+        "urlPathPattern": "/api/availability/products/([^/]+)"
+      },
+      "response": {
+        "status": 200,
+        "headers": { "Content-Type": "application/json" },
+        "bodyFileName": "availability/out-of-stock.json",
+        "delayDistribution": {
+          "type": "lognormal",
+          "median": 100,
+          "sigma": 0.3
+        }
+      },
+      "weight": 80
+    },
+    {
+      "name": "availability::get-stock::failure",
+      "request": {
+        "method": "GET",
+        "urlPathPattern": "/api/availability/products/([^/]+)"
+      },
+      "response": {
+        "status": 503,
+        "headers": { "Content-Type": "application/json" },
+        "jsonBody": {
+          "error": "SERVICE_UNAVAILABLE",
+          "service": "availability",
+          "message": "Availability service temporarily unavailable — warehouse sync in progress",
+          "retryable": true,
+          "retryAfterSeconds": 5
+        },
+        "delayDistribution": {
+          "type": "lognormal",
+          "median": 100,
+          "sigma": 0.3
+        }
+      },
+      "weight": 20
+    }
+  ]
+}
