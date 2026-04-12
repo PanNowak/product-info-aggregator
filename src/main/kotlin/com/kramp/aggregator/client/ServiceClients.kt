@@ -1,34 +1,82 @@
 package com.kramp.aggregator.client
 
+import com.kramp.aggregator.config.ClientProperties
 import com.kramp.aggregator.model.AvailabilityData
 import com.kramp.aggregator.model.CatalogData
 import com.kramp.aggregator.model.CustomerData
 import com.kramp.aggregator.model.PricingData
+import org.springframework.stereotype.Component
+import org.springframework.web.reactive.function.client.WebClient
+import org.springframework.web.reactive.function.client.awaitBody
 
 /**
- * Client interface for the mandatory Catalog Service.
+ * Client for the mandatory Catalog Service.
  */
-interface CatalogClient {
-    suspend fun getCatalog(productId: String): CatalogData
+@Component
+class CatalogClient(
+    builder: WebClient.Builder,
+    clientProperties: ClientProperties
+) {
+    private val webClient = builder.baseUrl(clientProperties.catalog.baseUrl).build()
+
+    suspend fun getCatalog(productId: String): CatalogData {
+        return webClient.get()
+            .uri("/catalog/{productId}", productId)
+            .retrieve()
+            .awaitBody()
+    }
 }
 
 /**
- * Client interface for the optional Pricing Service.
+ * Client for the optional Pricing Service.
  */
-interface PricingClient {
-    suspend fun getPricing(productId: String, market: String): PricingData
+@Component
+class PricingClient(
+    builder: WebClient.Builder,
+    clientProperties: ClientProperties
+) {
+    private val webClient = builder.baseUrl(clientProperties.pricing.baseUrl).build()
+
+    suspend fun getPricing(productId: String, market: String): PricingData {
+        return webClient.get()
+            .uri { it.path("/pricing/{productId}").queryParam("market", market).build(productId) }
+            .retrieve()
+            .awaitBody()
+    }
 }
 
 /**
- * Client interface for the optional Availability Service.
+ * Client for the optional Availability Service.
  */
-interface AvailabilityClient {
-    suspend fun getAvailability(productId: String, market: String): AvailabilityData
+@Component
+class AvailabilityClient(
+    builder: WebClient.Builder,
+    clientProperties: ClientProperties
+) {
+    private val webClient = builder.baseUrl(clientProperties.availability.baseUrl).build()
+
+    suspend fun getAvailability(productId: String, market: String): AvailabilityData {
+        return webClient.get()
+            .uri { it.path("/availability/{productId}").queryParam("market", market).build(productId) }
+            .retrieve()
+            .awaitBody()
+    }
 }
 
 /**
- * Client interface for the optional Customer Service.
+ * Client for the optional Customer Service.
  */
-interface CustomerClient {
-    suspend fun getCustomer(customerId: String): CustomerData
+@Component
+class CustomerClient(
+    builder: WebClient.Builder,
+    clientProperties: ClientProperties
+) {
+    private val webClient = builder.baseUrl(clientProperties.customer.baseUrl).build()
+
+    suspend fun getCustomer(customerId: String): CustomerData {
+        return webClient.get()
+            .uri("/customer/{customerId}", customerId)
+            .retrieve()
+            .awaitBody()
+    }
 }
