@@ -6,17 +6,28 @@ A Backend-for-Frontend (BFF) service built with Spring Boot and Kotlin Coroutine
 
 This project requires minimal setup. The upstream services (Catalog, Pricing, Availability, Customer) and their network latencies are simulated using a standalone WireMock Docker container.
 
-**Prerequisites:** Docker and Docker Compose.
+**Prerequisites:**
+
+*   **Git** (for cloning the repository)
+*   **JDK 25** (optional, required for local builds and IDE development)
+*   **Docker** and **Docker Compose**
+*   **curl** (for testing the API endpoints)
+
 
 1. Clone the repository and navigate to the root directory.
-2. Build and start the environment:
+2. **(Optional) Build and Test Locally:**
+   If you have JDK 25 installed, you can run the test suite and build the JAR locally:
+   ```bash
+   ./mvnw clean verify
+   ```
+3. Build and start the environment:
    ```bash
    docker compose up --build
    ```
-3. The Aggregator service will be available on port `8080`, and WireMock on `8081`.
-4. Test the endpoint:
+4. The Aggregator service will be available on port `8080`, and WireMock on `8081`.
+5. Test the endpoint:
    ```bash
-   curl -H "X-Customer-Id: cust-456" "http://localhost:8080/api/v1/products/123?market=NL"
+   curl -H "X-Customer-Id: cust-456" "http://localhost:8080/api/v1/products/123?market=nl-NL"
    ```
 
 *(Note: The WireMock stubs use a `lognormal` delay distribution to simulate realistic network jitter and long-tail latencies based on the assignment constraints).*
